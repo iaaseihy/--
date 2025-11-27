@@ -1,0 +1,118 @@
+.header-card {
+  background: linear-gradient(135deg, #ff6b35, #ff8c42);
+  color: #fff;
+  border-radius: 20rpx;
+  padding: 40rpx 30rpx;
+  margin-bottom: 30rpx;
+}
+.user-info {
+  display: flex;
+  align-items: center;
+  margin-bottom: 30rpx;
+}
+
+.avatar {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  margin-right: 20rpx;
+  border: 3rpx solid rgba(255, 255, 255, 0.3);
+}
+
+.username {
+  font-size: 32rpx;
+  font-weight: bold;
+}
+
+.stats {
+  display: flex;
+  justify-content: space-around;
+}
+
+.stat-item {
+  text-align: center;
+}
+
+.stat-item .number {
+  display: block;
+  font-size: 48rpx;
+  font-weight: bold;
+  margin-bottom: 10rpx;
+}
+
+.stat-label {
+  font-size: 24rpx;
+  opacity: 0.9;
+}
+
+.main-card {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 40rpx 30rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.1);
+}
+
+.rules {
+  background: #f8f9fa;
+  border-radius: 12rpx;
+  padding: 30rpx;
+  margin: 30rpx 0;
+}
+
+.rule-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 20rpx;
+}
+
+.rule-item {
+  font-size: 26rpx;
+  color: #666;
+  line-height: 40rpx;
+  margin-bottom: 10rpx;
+}
+
+.action-area {
+  text-align: center;
+  margin-top: 40rpx;
+}
+
+.sub-text {
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 20rpx;
+}
+
+.prize-preview {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.1);
+}
+
+.prize-list {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 30rpx;
+}
+
+.prize-item {
+  text-align: center;
+  font-size: 24rpx;
+  color: #666;
+}
+
+.prize-icon {
+  width: 60rpx;
+  height: 60rpx;
+  margin-bottom: 10rpx;
+}
+
+.footer-tip {
+  text-align: center;
+  margin-top: 40rpx;
+  color: #999;
+  font-size: 24rpx;
+}

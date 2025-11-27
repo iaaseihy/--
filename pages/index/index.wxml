@@ -1,0 +1,75 @@
+<view class="container">
+  <!-- 头部信息 -->
+  <view class="header-card">
+    <view class="user-info" wx:if="{{userInfo}}">
+      <image class="avatar" src="{{userInfo.avatarUrl}}" mode="aspectFill"></image>
+      <text class="username">{{userInfo.nickName}}</text>
+    </view>
+    <view class="user-info" wx:else>
+      <image class="avatar" src="/images/default-avatar.png"></image>
+      <text class="username">未登录</text>
+    </view>
+    
+    <view class="stats">
+      <view class="stat-item">
+        <text class="number">{{shareCount}}</text>
+        <text class="stat-label">分享次数</text>
+      </view>
+      <view class="stat-item">
+        <text class="number">{{lotteryChances}}</text>
+        <text class="stat-label">抽奖机会</text>
+      </view>
+    </view>
+  </view>
+  <!-- 主要功能区 -->
+  <view class="main-card">
+    <view class="title">转发抽奖活动</view>
+    <view class="subtitle">分享链接给好友，每次点击都能获得抽奖机会！</view>
+    
+    <!-- 活动说明 -->
+    <view class="rules">
+      <view class="rule-title">📋 活动规则</view>
+      <view class="rule-item">1. 分享链接给微信好友</view>
+      <view class="rule-item">2. 好友点击您的分享链接</view>
+      <view class="rule-item">3. 每次有效点击获得1次抽奖机会</view>
+      <view class="rule-item">4. 最多可获得10次抽奖机会</view>
+    </view>
+
+    <!-- 登录和分享按钮 -->
+    <view class="action-area" wx:if="{{!userInfo}}">
+      <button class="btn-primary" bindtap="login" loading="{{isLoading}}">
+        👤 登录
+      </button>
+    </view>
+    <view class="action-area" wx:else>
+      <button class="btn-primary pulse" bindtap="shareLink">
+        🔗 立即分享赚机会
+      </button>
+      <view class="sub-text">今日已分享 {{todayShares}}/{{maxSharesPerDay}} 次</view>
+    </view>
+  </view>
+
+  <!-- 奖品预览 -->
+  <view class="prize-preview">
+    <view class="title">🎁 今日奖品</view>
+    <view class="prize-list">
+      <view class="prize-item">
+        <image class="prize-icon" src="/images/phone.png"></image>
+        <text>iPhone 17</text>
+      </view>
+      <view class="prize-item">
+        <image class="prize-icon" src="/images/coupon.png"></image>
+        <text>100元红包</text>
+      </view>
+      <view class="prize-item">
+        <image class="prize-icon" src="/images/gift.png"></image>
+        <text>神秘礼品</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部提示 -->
+  <view class="footer-tip">
+    <text>点击右下角···分享给好友</text>
+  </view>
+</view>

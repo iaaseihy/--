@@ -1,0 +1,97 @@
+<view class="container">
+  <!-- 分享成功状态 -->
+  <view class="success-card">
+    <view class="success-icon">🎉</view>
+    <view class="success-title">分享成功！</view>
+    <view class="success-subtitle">等待好友点击，即可获得抽奖机会</view>
+  </view>
+  <!-- 分享链接 -->
+  <view class="link-card">
+    <view class="link-title">您的专属分享链接</view>
+    <view class="link-content">
+      <text class="link-text" selectable>{{shareLink}}</text>
+      <button class="copy-btn" bindtap="copyLink">复制链接</button>
+    </view>
+  </view>
+
+  <!-- 分享统计 -->
+  <view class="stats-card">
+    <view class="stats-title">今日分享统计</view>
+    <view class="stats-content">
+      <view class="stat-item">
+        <text class="stat-number">{{todayClicks}}</text>
+        <text class="stat-label">好友点击</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-number">{{todayChances}}</text>
+        <text class="stat-label">获得机会</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-number">{{rank}}</text>
+        <text class="stat-label">当前排名</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 分享方式 -->
+  <view class="share-methods">
+    <view class="methods-title">分享方式</view>
+    <view class="method-list">
+      <button class="method-btn" open-type="share">
+        <view class="method-icon">💬</view>
+        <text class="method-text">分享给好友</text>
+      </button>
+      <button class="method-btn" bindtap="shareToMoments">
+        <view class="method-icon">👥</view>
+        <text class="method-text">分享到朋友圈</text>
+      </button>
+      <button class="method-btn" bindtap="generateQRCode">
+        <view class="method-icon">📱</view>
+        <text class="method-text">生成二维码</text>
+      </button>
+      <button class="method-btn" bindtap="saveImage">
+        <view class="method-icon">🖼️</view>
+        <text class="method-text">保存图片</text>
+      </button>
+    </view>
+  </view>
+
+  <!-- 好友记录 -->
+  <view class="friends-record" wx:if="{{friendClicks.length > 0}}">
+    <view class="record-title">🔥 好友点击记录</view>
+    <view class="friend-list">
+      <view class="friend-item" wx:for="{{friendClicks}}" wx:key="index">
+        <image class="friend-avatar" src="{{item.avatar}}" mode="aspectFill"></image>
+        <view class="friend-info">
+          <text class="friend-name">{{item.name}}</text>
+          <text class="friend-time">{{item.timeStr}}</text>
+        </view>
+        <view class="friend-status">
+          <text class="status-text success">+1机会</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 活动规则 -->
+  <view class="rules-card">
+    <view class="rules-title">📋 活动规则</view>
+    <view class="rules-content">
+      <view class="rule-item">• 每个好友点击只能获得1次抽奖机会</view>
+      <view class="rule-item">• 每日最多获得10次抽奖机会</view>
+      <view class="rule-item">• 分享链接24小时内有效</view>
+      <view class="rule-item">• 作弊行为将被取消资格</view>
+    </view>
+  </view>
+</view>
+
+<!-- 二维码弹窗 -->
+<view class="modal {{showQRCode ? 'show' : ''}}" bindtap="closeQRModal">
+  <view class="modal-content" catchtap="stopPropagation">
+    <view class="modal-title">分享二维码</view>
+    <view class="qr-container">
+      <canvas canvas-id="qrcode" style="width: 300rpx; height: 300rpx;"></canvas>
+    </view>
+    <button class="modal-btn" bindtap="saveQRCode">保存二维码</button>
+  </view>
+</view>

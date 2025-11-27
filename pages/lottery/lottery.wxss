@@ -1,0 +1,313 @@
+.status-card {
+  background: linear-gradient(135deg, #ff6b35, #ff8c42);
+  color: #fff;
+  border-radius: 20rpx;
+  padding: 40rpx;
+  margin-bottom: 30rpx;
+  text-align: center;
+}
+.chances-info {
+  margin-bottom: 20rpx;
+}
+
+.chances-number {
+  font-size: 72rpx;
+  font-weight: bold;
+  margin-right: 10rpx;
+}
+
+.chances-text {
+  font-size: 28rpx;
+}
+
+.tips {
+  font-size: 24rpx;
+  opacity: 0.9;
+}
+
+.lottery-area {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 40rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.1);
+}
+
+.wheel-container {
+  position: relative;
+  width: 500rpx;
+  height: 500rpx;
+  margin: 0 auto;
+}
+
+.wheel {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  position: relative;
+  overflow: hidden;
+  border: 10rpx solid #ff6b35;
+  transition: transform 3s cubic-bezier(0.17, 0.67, 0.12, 0.99);
+  background: #fff;
+}
+
+.prize-item {
+  position: absolute;
+  width: 50%;
+  height: 50%;
+  transform-origin: right bottom;
+}
+
+.prize-content {
+  position: absolute;
+  top: 20%;
+  left: 30%;
+  transform: rotate(45deg);
+  text-align: center;
+}
+
+.prize-image {
+  width: 60rpx;
+  height: 60rpx;
+  margin-bottom: 10rpx;
+}
+
+.prize-name {
+  font-size: 20rpx;
+  color: #333;
+  display: block;
+  transform: rotate(-45deg);
+}
+
+.wheel-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+}
+
+.spin-btn {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ff6b35, #ff8c42);
+  color: #fff;
+  border: 5rpx solid #fff;
+  font-size: 24rpx;
+  font-weight: bold;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.spin-btn:disabled {
+  background: #ccc;
+  color: #999;
+}
+
+.pointer {
+  position: absolute;
+  top: -20rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 40rpx;
+  color: #ff6b35;
+  z-index: 11;
+}
+
+.spinning {
+  animation: none;
+}
+
+.prizes-list {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+}
+
+.prize-card {
+  display: flex;
+  align-items: center;
+  padding: 20rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.prize-card:last-child {
+  border-bottom: none;
+}
+
+.card-prize-image {
+  width: 80rpx;
+  height: 80rpx;
+  margin-right: 20rpx;
+}
+
+.prize-info {
+  flex: 1;
+}
+
+.prize-title {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: bold;
+  display: block;
+  margin-bottom: 10rpx;
+}
+
+.prize-desc {
+  font-size: 24rpx;
+  color: #666;
+  display: block;
+  margin-bottom: 5rpx;
+}
+
+.prize-count {
+  font-size: 22rpx;
+  color: #ff6b35;
+}
+
+.recent-wins {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+}
+
+.win-item {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.win-item:last-child {
+  border-bottom: none;
+}
+
+.win-avatar {
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 50%;
+  margin-right: 20rpx;
+}
+
+.win-info {
+  flex: 1;
+}
+
+.win-user {
+  font-size: 26rpx;
+  color: #333;
+  display: block;
+  margin-bottom: 5rpx;
+}
+
+.win-prize {
+  font-size: 24rpx;
+  color: #ff6b35;
+}
+
+.win-time {
+  font-size: 22rpx;
+  color: #999;
+}
+
+.bottom-actions {
+  display: flex;
+  gap: 20rpx;
+  padding: 0 30rpx 30rpx;
+}
+
+.bottom-actions button {
+  flex: 1;
+}
+
+/* 弹窗样式 */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s;
+}
+
+.modal.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-content {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 40rpx;
+  margin: 30rpx;
+  max-width: 600rpx;
+  text-align: center;
+}
+
+.result-header {
+  margin-bottom: 30rpx;
+}
+
+.result-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.result-body {
+  margin-bottom: 40rpx;
+}
+
+.result-image {
+  width: 120rpx;
+  height: 120rpx;
+  margin-bottom: 20rpx;
+}
+
+.result-prize {
+  font-size: 32rpx;
+  color: #ff6b35;
+  font-weight: bold;
+  display: block;
+  margin-bottom: 10rpx;
+}
+
+.result-desc {
+  font-size: 26rpx;
+  color: #666;
+}
+
+.result-text {
+  font-size: 28rpx;
+  color: #666;
+  display: block;
+  margin-bottom: 10rpx;
+}
+
+.result-tip {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.modal-btn {
+  width: 100%;
+  background: linear-gradient(135deg, #ff6b35, #ff8c42);
+  color: #fff;
+  border: none;
+  border-radius: 50rpx;
+  padding: 24rpx;
+  font-size: 28rpx;
+  font-weight: bold;
+}

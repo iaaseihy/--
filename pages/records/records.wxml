@@ -1,0 +1,101 @@
+<view class="container">
+  <!-- 统计信息 -->
+  <view class="stats-card">
+    <view class="stats-title">我的战绩</view>
+    <view class="stats-grid">
+      <view class="stat-item">
+        <text class="stat-number">{{totalShares}}</text>
+        <text class="stat-label">总分享次数</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-number">{{totalLotteries}}</text>
+        <text class="stat-label">总抽奖次数</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-number">{{totalWins}}</text>
+        <text class="stat-label">中奖次数</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-number">{{winRate}}%</text>
+        <text class="stat-label">中奖率</text>
+      </view>
+    </view>
+  </view>
+  <!-- Tab切换 -->
+  <view class="tab-bar">
+    <view class="tab-item {{currentTab === 'shares' ? 'active' : ''}}" bindtap="switchTab" data-tab="shares">
+      分享记录
+    </view>
+    <view class="tab-item {{currentTab === 'wins' ? 'active' : ''}}" bindtap="switchTab" data-tab="wins">
+      中奖记录
+    </view>
+  </view>
+
+  <!-- 分享记录 -->
+  <view class="content-section" wx:if="{{currentTab === 'shares'}}">
+    <view class="section-title">
+      <text>分享记录 ({{shareRecords.length}})</text>
+      <text class="clear-btn" bindtap="clearShareRecords">清空</text>
+    </view>
+    
+    <view class="record-list" wx:if="{{shareRecords.length > 0}}">
+      <view class="record-item" wx:for="{{shareRecords}}" wx:key="index">
+        <view class="record-icon">📤</view>
+        <view class="record-info">
+          <text class="record-title">分享给好友</text>
+          <text class="record-time">{{item.timeStr}}</text>
+          <text class="record-date">{{item.date}}</text>
+        </view>
+        <view class="record-result">
+          <text class="result-text success">+1抽奖机会</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="empty-state" wx:else>
+      <image class="empty-icon" src="/images/empty-shares.png"></image>
+      <text class="empty-text">暂无分享记录</text>
+      <button class="btn-primary" bindtap="goToShare">立即分享</button>
+    </view>
+  </view>
+
+  <!-- 中奖记录 -->
+  <view class="content-section" wx:if="{{currentTab === 'wins'}}">
+    <view class="section-title">
+      <text>中奖记录 ({{winRecords.length}})</text>
+      <text class="clear-btn" bindtap="clearWinRecords">清空</text>
+    </view>
+    
+    <view class="record-list" wx:if="{{winRecords.length > 0}}">
+      <view class="record-item win-item" wx:for="{{winRecords}}" wx:key="index">
+        <view class="record-icon">🎁</view>
+        <view class="record-info">
+          <text class="record-title">{{item.prizeName}}</text>
+          <text class="record-time">{{item.timeStr}}</text>
+          <text class="record-date">{{item.date}}</text>
+        </view>
+        <view class="record-result">
+          <image class="prize-thumb" src="{{item.prizeImage}}" mode="aspectFit"></image>
+          <text class="result-text">{{item.isWin ? '已领取' : '未中奖'}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="empty-state" wx:else>
+      <image class="empty-icon" src="/images/empty-wins.png"></image>
+      <text class="empty-text">暂无中奖记录</text>
+      <button class="btn-primary" bindtap="goToLottery">立即抽奖</button>
+    </view>
+  </view>
+
+  <!-- 兑奖说明 -->
+  <view class="tips-card">
+    <view class="tips-title">📝 兑奖说明</view>
+    <view class="tips-content">
+      <view class="tip-item">• 中奖奖品将自动发放到您的账户</view>
+      <view class="tip-item">• 现金红包可直接提现</view>
+      <view class="tip-item">• 优惠券请在有效期内使用</view>
+      <view class="tip-item">• 实物奖品请联系客服领取</view>
+    </view>
+  </view>
+</view>

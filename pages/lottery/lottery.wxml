@@ -1,0 +1,90 @@
+<view class="container">
+  <!-- 顶部状态 -->
+  <view class="status-card">
+    <view class="chances-info">
+      <text class="chances-number">{{lotteryChances}}</text>
+      <text class="chances-text">次抽奖机会</text>
+    </view>
+    <view class="tips">
+      <text>分享给好友可获得更多机会</text>
+    </view>
+  </view>
+  <!-- 抽奖转盘 -->
+  <view class="lottery-area">
+    <view class="wheel-container">
+      <view class="wheel {{isSpinning ? 'spinning' : ''}}" style="transform: rotate({{rotation}}deg)">
+        <view class="prize-item" wx:for="{{prizes}}" wx:key="index" style="transform: rotate({{item.rotation}}deg)">
+          <view class="prize-content">
+            <image class="prize-image" src="{{item.image}}" mode="aspectFit"></image>
+            <text class="prize-name">{{item.name}}</text>
+          </view>
+        </view>
+      </view>
+      <view class="wheel-center">
+        <button class="spin-btn" bindtap="startLottery" disabled="{{isSpinning || lotteryChances <= 0}}">
+          {{isSpinning ? '抽奖中...' : '开始抽奖'}}
+        </button>
+      </view>
+      <view class="pointer">▼</view>
+    </view>
+  </view>
+
+  <!-- 奖品列表 -->
+  <view class="prizes-list">
+    <view class="title">🎁 奖品列表</view>
+    <view class="prize-card" wx:for="{{prizes}}" wx:key="index">
+      <image class="card-prize-image" src="{{item.image}}" mode="aspectFit"></image>
+      <view class="prize-info">
+        <text class="prize-title">{{item.name}}</text>
+        <text class="prize-desc">{{item.description}}</text>
+        <text class="prize-count">剩余 {{item.count}} 份</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 获奖记录 -->
+  <view class="recent-wins" wx:if="{{recentWins.length > 0}}">
+    <view class="title">🏆 最近中奖</view>
+    <view class="win-list">
+      <view class="win-item" wx:for="{{recentWins}}" wx:key="index">
+        <image class="win-avatar" src="{{item.avatar}}" mode="aspectFill"></image>
+        <view class="win-info">
+          <text class="win-user">{{item.username}}</text>
+          <text class="win-prize">获得 {{item.prize}}</text>
+        </view>
+        <text class="win-time">{{item.time}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部操作 -->
+  <view class="bottom-actions">
+    <button class="btn-secondary" bindtap="goToIndex" wx:if="{{lotteryChances <= 0}}">
+      去分享赚机会
+    </button>
+    <button class="btn-secondary" bindtap="viewRecords">
+      查看我的记录
+    </button>
+  </view>
+</view>
+
+<!-- 中奖弹窗 -->
+<view class="modal {{showResult ? 'show' : ''}}" bindtap="closeModal">
+  <view class="modal-content" catchtap="stopPropagation">
+    <view class="result-header">
+      <text class="result-title">{{isWin ? '🎉 恭喜中奖！' : '😊 再接再厉'}}</text>
+    </view>
+    <view class="result-body" wx:if="{{isWin}}">
+      <image class="result-image" src="{{winPrize.image}}" mode="aspectFit"></image>
+      <text class="result-prize">{{winPrize.name}}</text>
+      <text class="result-desc">{{winPrize.description}}</text>
+    </view>
+    <view class="result-body" wx:else>
+      <text class="result-text">很遗憾，这次没有中奖</text>
+      <text class="result-tip">分享给好友，获得更多机会！</text>
+    </view>
+    <button class="modal-btn" bindtap="closeModal">
+      {{isWin ? '领取奖品' : '确定'}}
+    </button>
+  </view>
+</view>
